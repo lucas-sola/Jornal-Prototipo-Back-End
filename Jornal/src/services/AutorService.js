@@ -1,4 +1,4 @@
-﻿const autorRepository = require("../repositories/AutorRepository.js");
+const autorRepository = require("../repositories/AutorRepository.js");
 const { criarErro } = require("../utils/errorJornal.js");
 
 function validarNumero(id) {
@@ -51,6 +51,7 @@ class AutorService {
       if (dados.email) autorAtualizado.email = dados.email.trim();
       if (dados.descricao !== undefined) autorAtualizado.descricao = dados.descricao;
       if (dados.area_interesse !== undefined) autorAtualizado.area_interesse = dados.area_interesse;
+      if (dados.foto !== undefined) autorAtualizado.foto = dados.foto;
       if (Object.keys(autorAtualizado).length === 0) throw criarErro("Nenhuma alteração fornecida", 400);
       await autorRepository.atualizarAutor(autorAtualizado, id);
       return { sucesso: true, mensagem: "Autor atualizado com sucesso!" };
