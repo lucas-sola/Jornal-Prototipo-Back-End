@@ -4,7 +4,7 @@ const path = require("path");
 const app = express();
 
 const routes = require('./routes');
-
+''
 app.use(express.json());
 
 // Serve a pasta de uploads como arquivos estáticos
